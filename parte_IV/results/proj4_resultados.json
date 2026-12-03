@@ -1,0 +1,101 @@
+{
+  "arquitetura": {
+    "camadas": [
+      "Conv2D(32,3x3)+ReLU",
+      "MaxPool2x2",
+      "Conv2D(64,3x3)+ReLU",
+      "MaxPool2x2",
+      "Flatten",
+      "Dense(128)+ReLU",
+      "Dropout(0.3)",
+      "Dense(10)+Softmax"
+    ],
+    "parametros_treinaveis": 225034
+  },
+  "treinamento": {
+    "epocas_planejadas": 15,
+    "epocas_executadas": 11,
+    "batch_size": 64,
+    "otimizador": "Adam(lr=0.001)",
+    "perda": "sparse_categorical_crossentropy",
+    "acuracia_teste": 0.902999997138977,
+    "perda_teste": 0.2800874710083008,
+    "acuracia_treino_final": 0.9362407326698303,
+    "acuracia_validacao_final": 0.9053333401679993
+  },
+  "metricas_por_classe": {
+    "Camiseta": {
+      "precision": 0.7864583333333334,
+      "recall": 0.906,
+      "f1-score": 0.8420074349442379
+    },
+    "Calca": {
+      "precision": 0.9908814589665653,
+      "recall": 0.978,
+      "f1-score": 0.984398590840463
+    },
+    "Pulover": {
+      "precision": 0.8354066985645933,
+      "recall": 0.873,
+      "f1-score": 0.8537897310513447
+    },
+    "Vestido": {
+      "precision": 0.9419978517722879,
+      "recall": 0.877,
+      "f1-score": 0.9083376488865873
+    },
+    "Casaco": {
+      "precision": 0.8168631006346329,
+      "recall": 0.901,
+      "f1-score": 0.8568711364717071
+    },
+    "Sandalia": {
+      "precision": 0.9839034205231388,
+      "recall": 0.978,
+      "f1-score": 0.9809428284854563
+    },
+    "Camisa": {
+      "precision": 0.8036649214659686,
+      "recall": 0.614,
+      "f1-score": 0.6961451247165533
+    },
+    "Tenis": {
+      "precision": 0.9333967649857279,
+      "recall": 0.981,
+      "f1-score": 0.9566065333983422
+    },
+    "Bolsa": {
+      "precision": 0.9674556213017751,
+      "recall": 0.981,
+      "f1-score": 0.974180734856008
+    },
+    "Bota": {
+      "precision": 0.9812304483837331,
+      "recall": 0.941,
+      "f1-score": 0.9606942317508933
+    }
+  },
+  "exemplo_previsao": {
+    "classe_prevista": 9,
+    "nome_previsto": "Bota",
+    "top_k": [
+      {
+        "classe": 9,
+        "nome": "Bota",
+        "probabilidade": 0.9998321533203125
+      },
+      {
+        "classe": 5,
+        "nome": "Sandalia",
+        "probabilidade": 0.0001265620085177943
+      },
+      {
+        "classe": 7,
+        "nome": "Tenis",
+        "probabilidade": 4.0983282815432176e-05
+      }
+    ],
+    "classe_real": 9,
+    "nome_real": "Bota"
+  }
+}

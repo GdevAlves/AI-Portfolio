@@ -1,0 +1,122 @@
+{
+  "parametros": {
+    "alfa": 0.1,
+    "gama": 0.95,
+    "epsilon_inicial": 1.0,
+    "epsilon_min": 0.01,
+    "epsilon_decay": 0.995,
+    "episodios": 5000,
+    "passos_episodio": 600,
+    "min_verde": 5,
+    "lambda_troca": 1.0,
+    "n_episodios_avaliacao": 30
+  },
+  "cenarios": {
+    "A_equilibrado": "fluxo equilibrado",
+    "B_assimetrico": "Norte-Sul mais carregado",
+    "C_horario_pico": "pico na segunda metade"
+  },
+  "treinamento_recompensas": {
+    "A_equilibrado": {
+      "inicio": -2.3916666666666666,
+      "final": -2.2066666666666666
+    },
+    "B_assimetrico": {
+      "inicio": -4.676666666666667,
+      "final": -2.115
+    },
+    "C_horario_pico": {
+      "inicio": -8.16,
+      "final": -4.283333333333333
+    }
+  },
+  "avaliacao": {
+    "Semáforo fixo": {
+      "A_equilibrado": {
+        "espera_media": 10.288967308180009,
+        "fila_media": 9.99888888888889,
+        "atendidos": 582.8666666666666,
+        "espera_acumulada": 5999.333333333335,
+        "trocas": 18.99999999999999,
+        "fila_media_NS": 4.816777777777778,
+        "fila_media_EW": 5.182111111111111
+      },
+      "B_assimetrico": {
+        "espera_media": 11.825997721383018,
+        "fila_media": 11.201,
+        "atendidos": 568.0,
+        "espera_acumulada": 6720.599999999999,
+        "trocas": 18.99999999999999,
+        "fila_media_NS": 9.506944444444443,
+        "fila_media_EW": 1.6940555555555556
+      },
+      "C_horario_pico": {
+        "espera_media": 13.120575875953662,
+        "fila_media": 16.3665,
+        "atendidos": 746.8333333333334,
+        "espera_acumulada": 9819.900000000001,
+        "trocas": 18.99999999999999,
+        "fila_media_NS": 8.001722222222224,
+        "fila_media_EW": 8.364777777777778
+      }
+    },
+    "Heurístico": {
+      "A_equilibrado": {
+        "espera_media": 1.9311506072257958,
+        "fila_media": 1.9188333333333336,
+        "atendidos": 595.4666666666667,
+        "espera_acumulada": 1151.3,
+        "trocas": 114.29999999999997,
+        "fila_media_NS": 0.9379999999999997,
+        "fila_media_EW": 0.9808333333333334
+      },
+      "B_assimetrico": {
+        "espera_media": 1.8927052515233558,
+        "fila_media": 1.8659444444444442,
+        "atendidos": 590.8333333333334,
+        "espera_acumulada": 1119.5666666666668,
+        "trocas": 96.23333333333332,
+        "fila_media_NS": 1.4970555555555554,
+        "fila_media_EW": 0.368888888888889
+      },
+      "C_horario_pico": {
+        "espera_media": 3.487366621564667,
+        "fila_media": 4.4878888888888895,
+        "atendidos": 768.4,
+        "espera_acumulada": 2692.733333333333,
+        "trocas": 98.39999999999999,
+        "fila_media_NS": 2.202444444444444,
+        "fila_media_EW": 2.2854444444444444
+      }
+    },
+    "Q-Learning": {
+      "A_equilibrado": {
+        "espera_media": 2.000396324588415,
+        "fila_media": 1.9856111111111112,
+        "atendidos": 595.2,
+        "espera_acumulada": 1191.3666666666668,
+        "trocas": 107.83333333333333,
+        "fila_media_NS": 0.9775555555555554,
+        "fila_media_EW": 1.0080555555555557
+      },
+      "B_assimetrico": {
+        "espera_media": 1.9868151035507553,
+        "fila_media": 1.9559999999999995,
+        "atendidos": 590.4,
+        "espera_acumulada": 1173.6000000000001,
+        "trocas": 58.53333333333334,
+        "fila_media_NS": 0.9948333333333332,
+        "fila_media_EW": 0.9611666666666667
+      },
+      "C_horario_pico": {
+        "espera_media": 4.032146413414804,
+        "fila_media": 5.1708333333333325,
+        "atendidos": 766.2666666666667,
+        "espera_acumulada": 3102.5,
+        "trocas": 105.13333333333335,
+        "fila_media_NS": 2.8676111111111124,
+        "fila_media_EW": 2.3032222222222223
+      }
+    }
+  }
+}

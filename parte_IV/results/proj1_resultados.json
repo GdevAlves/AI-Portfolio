@@ -1,0 +1,137 @@
+{
+  "dataset": {
+    "registros": 500,
+    "features": [
+      "age",
+      "Dept",
+      "location",
+      "education",
+      "recruitment_type",
+      "job_level",
+      "rating",
+      "onsite",
+      "awards",
+      "certifications",
+      "salary"
+    ],
+    "classes": {
+      "1": 263,
+      "0": 237
+    },
+    "divisao": {
+      "treino": 400,
+      "teste": 100
+    }
+  },
+  "correlacoes_alvo": {
+    "age": 0.004490015902503212,
+    "job_level": 0.010093007326597344,
+    "rating": 0.09302425123543605,
+    "onsite": 0.027637275760479484,
+    "awards": 0.014763370910582784,
+    "certifications": -0.011600064609406428,
+    "salary": 0.023167668778333168
+  },
+  "modelos": {
+    "Baseline majoritario": {
+      "metricas": {
+        "acuracia": 0.53,
+        "precisao": 0.53,
+        "recall": 1.0,
+        "f1_score": 0.6928104575163399
+      },
+      "matriz_confusao": [
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          53
+        ]
+      ],
+      "auc": 0.5
+    },
+    "Regressao Logistica": {
+      "metricas": {
+        "acuracia": 0.43,
+        "precisao": 0.4666666666666667,
+        "recall": 0.5283018867924528,
+        "f1_score": 0.49557522123893805
+      },
+      "matriz_confusao": [
+        [
+          15,
+          32
+        ],
+        [
+          25,
+          28
+        ]
+      ],
+      "auc": 0.42954636692091536
+    },
+    "Random Forest": {
+      "metricas": {
+        "acuracia": 0.51,
+        "precisao": 0.53125,
+        "recall": 0.6415094339622641,
+        "f1_score": 0.5811965811965812
+      },
+      "matriz_confusao": [
+        [
+          17,
+          30
+        ],
+        [
+          19,
+          34
+        ]
+      ],
+      "auc": 0.49217181854676834
+    }
+  },
+  "candidato_exemplo": {
+    "classe_prevista": 0,
+    "rotulo_previsto": "Insatisfeito",
+    "probabilidades": {
+      "Insatisfeito": 0.58,
+      "Satisfeito": 0.42
+    },
+    "candidato": {
+      "age": 24,
+      "Dept": "Technology",
+      "location": "Suburb",
+      "education": "UG",
+      "recruitment_type": "Referral",
+      "job_level": 2,
+      "rating": 4,
+      "onsite": 1,
+      "awards": 2,
+      "certifications": 1,
+      "salary": 6500
+    }
+  },
+  "importancia_features": {
+    "cat__Dept_HR": 0.02716599214270388,
+    "cat__Dept_Marketing": 0.026968311504606046,
+    "cat__Dept_Purchasing": 0.025076889206341723,
+    "cat__Dept_Sales": 0.02535466854106155,
+    "cat__Dept_Technology": 0.02921791980880917,
+    "cat__location_City": 0.027594340485561225,
+    "cat__location_Suburb": 0.026625764586477956,
+    "cat__education_PG": 0.02790527251822966,
+    "cat__education_UG": 0.027387442882436993,
+    "cat__recruitment_type_On-Campus": 0.030973826048771934,
+    "cat__recruitment_type_Recruitment Agency": 0.027791873209996123,
+    "cat__recruitment_type_Referral": 0.029132690898092076,
+    "cat__recruitment_type_Walk-in": 0.026880153980186724,
+    "num__age": 0.1857226389629549,
+    "num__job_level": 0.06812152148090919,
+    "num__rating": 0.10032949642950002,
+    "num__onsite": 0.04443436328945629,
+    "num__awards": 0.1396382481497499,
+    "num__certifications": 0.039656914087239405,
+    "num__salary": 0.06402167178691524
+  }
+}

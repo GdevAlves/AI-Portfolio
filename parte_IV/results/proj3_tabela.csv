@@ -1,0 +1,10 @@
+estrategia,cenario,espera_media_s,fila_media,fila_NS,fila_EW,atendidos,espera_acumulada,trocas
+Semáforo fixo,A_equilibrado,10.29,10.0,4.82,5.18,582.9,5999.0,19.0
+Semáforo fixo,B_assimetrico,11.83,11.2,9.51,1.69,568.0,6721.0,19.0
+Semáforo fixo,C_horario_pico,13.12,16.37,8.0,8.36,746.8,9820.0,19.0
+Heurístico,A_equilibrado,1.93,1.92,0.94,0.98,595.5,1151.0,114.3
+Heurístico,B_assimetrico,1.89,1.87,1.5,0.37,590.8,1120.0,96.2
+Heurístico,C_horario_pico,3.49,4.49,2.2,2.29,768.4,2693.0,98.4
+Q-Learning,A_equilibrado,2.0,1.99,0.98,1.01,595.2,1191.0,107.8
+Q-Learning,B_assimetrico,1.99,1.96,0.99,0.96,590.4,1174.0,58.5
+Q-Learning,C_horario_pico,4.03,5.17,2.87,2.3,766.3,3102.0,105.1

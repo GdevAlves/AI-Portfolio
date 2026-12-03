@@ -233,3 +233,8 @@ parte_II/data/pypi/
 *[Dd]rafting*.md
 
 
+
+# Dataset grande (Spotify, 20 MB) - nao faz parte da entrega.
+# Baixar com: curl -L -o parte_IV/data/spotify_tracks_dataset.csv \
+#   https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset/resolve/main/dataset.csv
+parte_IV/data/spotify_tracks_dataset.csv

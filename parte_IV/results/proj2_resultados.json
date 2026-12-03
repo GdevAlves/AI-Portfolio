@@ -1,0 +1,154 @@
+{
+  "dataset": {
+    "faixas_originais": 114000,
+    "amostra": 15000,
+    "generos_na_amostra": 114
+  },
+  "features_audio": [
+    "danceability",
+    "energy",
+    "loudness",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo"
+  ],
+  "varredura_k": {
+    "2": {
+      "inercia": 105996.7954937258,
+      "silhouette": 0.26265261603640105
+    },
+    "3": {
+      "inercia": 94012.67226339468,
+      "silhouette": 0.16743035453965022
+    },
+    "4": {
+      "inercia": 85563.1803933515,
+      "silhouette": 0.17332348797308547
+    },
+    "5": {
+      "inercia": 76636.89212025436,
+      "silhouette": 0.18319796704303995
+    },
+    "6": {
+      "inercia": 69891.68753202012,
+      "silhouette": 0.19466712892851987
+    },
+    "7": {
+      "inercia": 63547.33554243061,
+      "silhouette": 0.20095162598474167
+    },
+    "8": {
+      "inercia": 59829.99726062316,
+      "silhouette": 0.18148945260575855
+    },
+    "9": {
+      "inercia": 56665.25517206898,
+      "silhouette": 0.18458178673229006
+    },
+    "10": {
+      "inercia": 54227.747146212925,
+      "silhouette": 0.17297677741655781
+    }
+  },
+  "k_escolhido": 6,
+  "criterio": "cotovelo (maior distancia a reta entre extremos)",
+  "silhouette_escolhido": 0.19466712892851987,
+  "pca_variancia_explicada": [
+    0.3170205251183037,
+    0.16129529376594937
+  ],
+  "ari_vs_genero": 0.01362389778444608,
+  "musicas_por_cluster": {
+    "0": 1032,
+    "1": 5489,
+    "2": 1086,
+    "3": 3218,
+    "4": 4032,
+    "5": 143
+  },
+  "perfil_clusters": {
+    "0": {
+      "danceability": 0.35800562015503873,
+      "energy": 0.2036449148255814,
+      "loudness": -20.426572674418605,
+      "speechiness": 0.051663275193798444,
+      "acousticness": 0.8227523142248062,
+      "instrumentalness": 0.7960276174515504,
+      "liveness": 0.1742843023255814,
+      "valence": 0.18999835368217055,
+      "tempo": 103.85578779069768
+    },
+    "1": {
+      "danceability": 0.6961140462743669,
+      "energy": 0.7274867917653489,
+      "loudness": -6.436220258699216,
+      "speechiness": 0.09077870286026599,
+      "acousticness": 0.1901807221114957,
+      "instrumentalness": 0.054643402415740575,
+      "liveness": 0.1618351976680634,
+      "valence": 0.6845423027873929,
+      "tempo": 119.80552359263982
+    },
+    "2": {
+      "danceability": 0.5282981583793739,
+      "energy": 0.7554429097605893,
+      "loudness": -6.764236648250461,
+      "speechiness": 0.08928075506445672,
+      "acousticness": 0.2862083135359116,
+      "instrumentalness": 0.071411115,
+      "liveness": 0.728828729281768,
+      "valence": 0.518272255985267,
+      "tempo": 123.49491160220994
+    },
+    "3": {
+      "danceability": 0.5317977004350528,
+      "energy": 0.37990274092604104,
+      "loudness": -10.569772840273462,
+      "speechiness": 0.05264307022995649,
+      "acousticness": 0.6778951537911747,
+      "instrumentalness": 0.049524796034804225,
+      "liveness": 0.15607215661901802,
+      "valence": 0.3942958048477315,
+      "tempo": 113.6370236171535
+    },
+    "4": {
+      "danceability": 0.47485659722222223,
+      "energy": 0.8192554563492063,
+      "loudness": -5.848782738095238,
+      "speechiness": 0.08251535218253969,
+      "acousticness": 0.06029405043402778,
+      "instrumentalness": 0.22878050291418653,
+      "liveness": 0.19279484126984126,
+      "valence": 0.31307435515873017,
+      "tempo": 137.8286488095238
+    },
+    "5": {
+      "danceability": 0.576972027972028,
+      "energy": 0.6818146853146853,
+      "loudness": -10.774916083916084,
+      "speechiness": 0.8581398601398601,
+      "acousticness": 0.7369302097902098,
+      "instrumentalness": 0.008093265314685315,
+      "liveness": 0.6609440559440559,
+      "valence": 0.4443055944055944,
+      "tempo": 103.8845174825175
+    }
+  },
+  "exemplo_musica_nova": {
+    "musica": {
+      "danceability": 0.65,
+      "energy": 0.8,
+      "loudness": -5.0,
+      "speechiness": 0.05,
+      "acousticness": 0.1,
+      "instrumentalness": 0.0,
+      "liveness": 0.12,
+      "valence": 0.7,
+      "tempo": 120.0
+    },
+    "cluster": 1
+  }
+}
