@@ -310,7 +310,16 @@ def executar_experimento(n_amostra: int, k_min: int, k_max: int,
     pca = PCA(n_components=2, random_state=seed)
     X_pca = pca.fit_transform(X_padronizado)
 
-    # Perfil sonoro: media padronizada de cada feature por cluster.
+    # Perfil sonoro: media padronizada (z-score) de cada feature por
+    # cluster. A padronizacao e indispensavel no GRAFICO: sem ela,
+    # features com escala grande (loudness em dB, tempo em BPM)
+    # dominariam o eixo e as demais (0 a 1) apareceriam como barras
+    # invisiveis. A tabela do relatorio usa as medias originais.
+    medias_padronizadas = pd.DataFrame(X_padronizado,
+                                       columns=FEATURES_AUDIO)
+    medias_padronizadas["cluster"] = rotulos
+    medias_padronizadas = medias_padronizadas.groupby("cluster")[
+        FEATURES_AUDIO].mean()
     medias = df.groupby("cluster")[FEATURES_AUDIO].mean()
 
     # Comparacao com os generos (rotulos externos, nao usados no treino).
@@ -331,7 +340,8 @@ def executar_experimento(n_amostra: int, k_min: int, k_max: int,
     grafico_distribuicao_clusters(
         contagem, os.path.join(DIR_FIGURAS, "proj2_fig3_distribuicao.png"))
     grafico_perfil_clusters(
-        medias, os.path.join(DIR_FIGURAS, "proj2_fig4_perfil.png"))
+        medias_padronizadas,
+        os.path.join(DIR_FIGURAS, "proj2_fig4_perfil.png"))
     grafico_generos_clusters(
         cruzada_top, os.path.join(DIR_FIGURAS, "proj2_fig5_generos.png"))
 
