@@ -236,20 +236,25 @@ def grafico_exemplos(imagens: np.ndarray, rotulos_reais: np.ndarray,
                      caminho: str) -> None:
     """Grade de 10 exemplos com rotulo real e previsto.
 
-    Os rotulos ficam em uma unica linha (fonte 9, escura) abaixo da
-    imagem, para nao sobrepor a figura acima e permanecerem legiveis
-    mesmo em impressao pequena.
+    Os rotulos sao desenhados ABAIXO de cada imagem (em coordenadas de
+    eixo), e o espacamento entre as linhas da grade e fixado
+    manualmente com ``subplots_adjust(hspace=...)``: ao contrario do
+    ``tight_layout``, isso reserva espaco vertical garantido para os
+    textos, evitando que os rotulos da linha de baixo invadam as
+    imagens da linha de cima.
     """
-    fig, eixos = plt.subplots(2, 5, figsize=(11, 4.9))
+    fig, eixos = plt.subplots(2, 5, figsize=(11, 5.0))
     for i, eixo in enumerate(eixos.flat):
         eixo.imshow(imagens[i, ..., 0], cmap="gray")
         real = NOMES_CLASSES[rotulos_reais[i]]
         previsto = NOMES_CLASSES[rotulos_previstos[i]]
-        eixo.set_title(f"Real: {real} - Prev: {previsto}",
-                       fontsize=9, pad=2, color="black")
+        eixo.text(0.5, -0.16, f"Real: {real} - Prev: {previsto}",
+                  transform=eixo.transAxes, ha="center", va="top",
+                  fontsize=9, color="black")
         eixo.axis("off")
     fig.suptitle(titulo, fontsize=12)
-    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.03,
+                        hspace=0.55, wspace=0.12)
     fig.savefig(caminho, dpi=150)
     plt.close(fig)
 
