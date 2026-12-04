@@ -234,16 +234,22 @@ def grafico_matriz_confusao(matriz: np.ndarray, caminho: str) -> None:
 def grafico_exemplos(imagens: np.ndarray, rotulos_reais: np.ndarray,
                      rotulos_previstos: np.ndarray, titulo: str,
                      caminho: str) -> None:
-    """Grade de 10 exemplos com rotulo real e previsto."""
-    fig, eixos = plt.subplots(2, 5, figsize=(11, 5))
+    """Grade de 10 exemplos com rotulo real e previsto.
+
+    Os rotulos ficam em uma unica linha (fonte 9, escura) abaixo da
+    imagem, para nao sobrepor a figura acima e permanecerem legiveis
+    mesmo em impressao pequena.
+    """
+    fig, eixos = plt.subplots(2, 5, figsize=(11, 4.9))
     for i, eixo in enumerate(eixos.flat):
         eixo.imshow(imagens[i, ..., 0], cmap="gray")
-        eixo.set_title(
-            f"Real: {NOMES_CLASSES[rotulos_reais[i]]}\n"
-            f"Prev: {NOMES_CLASSES[rotulos_previstos[i]]}", fontsize=8)
+        real = NOMES_CLASSES[rotulos_reais[i]]
+        previsto = NOMES_CLASSES[rotulos_previstos[i]]
+        eixo.set_title(f"Real: {real} - Prev: {previsto}",
+                       fontsize=9, pad=2, color="black")
         eixo.axis("off")
-    fig.suptitle(titulo)
-    fig.tight_layout()
+    fig.suptitle(titulo, fontsize=12)
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
     fig.savefig(caminho, dpi=150)
     plt.close(fig)
 
